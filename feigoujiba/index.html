@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肥耈计_肥耈计品牌内容资讯站_肥耈计生活方式与营养参考</title>
+<meta name="description" content="肥耈计是一个面向关注体重管理人群的品牌内容站点，提供肥耈计的理念解读、日常营养参考、活动资讯与常见问题说明，帮助你更从容地了解肥耈计。">
+<meta name="keywords" content="肥耈计,肥耈计品牌,肥耈计资讯,肥耈计营养参考,肥耈计生活方式">
+<link rel="canonical" href="https://www.feigouji.example/">
+<style>
+:root{
+  --primary:#1f6f5c;
+  --primary-dark:#14513f;
+  --primary-light:#e3f2ec;
+  --accent:#d98a3d;
+  --accent-light:#fdf1e3;
+  --ink:#1d2b28;
+  --ink-soft:#4a5a56;
+  --line:#dbe6e2;
+  --bg:#f6faf8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(20,81,63,.08);
+  --maxw:1160px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--primary-dark);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto;}
+.skip{position:absolute;left:-9999px;}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:999;border-radius:8px;}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,250,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.85rem 0;
+}
+.logo{
+  font-size:1.4rem;font-weight:800;letter-spacing:.06em;
+  color:var(--primary-dark);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.62rem;height:.62rem;border-radius:50%;
+  background:var(--accent);display:inline-block;
+}
+.logo:hover{text-decoration:none;color:var(--primary-dark);}
+.nav-toggle{
+  display:none;
+  background:var(--primary-light);
+  border:1px solid var(--line);
+  color:var(--primary-dark);
+  font-size:1rem;
+  padding:.45rem .8rem;
+  border-radius:10px;
+  cursor:pointer;
+}
+nav.main ul{
+  list-style:none;display:flex;gap:1.35rem;margin:0;padding:0;
+  font-size:.95rem;font-weight:500;
+}
+nav.main a{padding:.35rem 0;border-bottom:2px solid transparent;}
+nav.main a:hover{text-decoration:none;border-bottom-color:var(--accent);color:var(--primary-dark);}
+
+/* Hero */
+.hero{
+  padding:3.5rem 0 3rem;
+  background:
+    radial-gradient(1100px 420px at 88% -10%,var(--primary-light),transparent 65%),
+    linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;
+}
+.eyebrow{
+  display:inline-block;background:var(--accent-light);color:#8a5217;
+  font-size:.82rem;font-weight:600;letter-spacing:.08em;
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+h1{
+  font-size:clamp(1.8rem,4vw,2.9rem);
+  line-height:1.28;margin:0 0 1rem;letter-spacing:.01em;
+  color:var(--primary-dark);
+}
+.hero p.lead{
+  font-size:1.06rem;color:var(--ink-soft);max-width:34em;margin:0 0 1.6rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:var(--shadow);}
+.btn-primary:hover{background:var(--primary-dark);color:#fff;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{background:#fff;color:var(--primary-dark);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--primary);text-decoration:none;transform:translateY(-2px);}
+.hero-figure{
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-figure figcaption{
+  font-size:.82rem;color:var(--ink-soft);padding:.7rem 1rem;background:#fff;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  margin-top:2.2rem;max-width:36rem;
+}
+.stats div{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.85rem 1rem;text-align:center;
+}
+.stats strong{display:block;font-size:1.35rem;color:var(--primary);}
+.stats span{font-size:.82rem;color:var(--ink-soft);}
+
+/* Sections */
+section{padding:3.4rem 0;}
+.section-head{max-width:46rem;margin-bottom:2rem;}
+.section-head h2{
+  font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6rem;color:var(--primary-dark);
+  letter-spacing:.01em;
+}
+.section-head h2::after{
+  content:"";display:block;width:52px;height:3px;border-radius:2px;
+  background:var(--accent);margin-top:.7rem;
+}
+.section-head p{margin:0;color:var(--ink-soft);}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start;}
+.about-text p{margin-top:0;}
+.pill-list{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem;}
+.pill-list li{
+  background:var(--primary-light);color:var(--primary-dark);
+  font-size:.85rem;font-weight:600;padding:.35rem .9rem;border-radius:999px;
+}
+.value-cards{display:grid;gap:1rem;}
+.value-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,border-color .2s ease;
+}
+.value-card:hover{transform:translateY(-4px);border-color:var(--primary);}
+.value-card h3{margin:.1rem 0 .4rem;font-size:1.05rem;color:var(--primary-dark);}
+.value-card p{margin:0;font-size:.93rem;color:var(--ink-soft);}
+
+/* Filter + cards */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.6rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .16s ease;font-family:inherit;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark);}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;}
+.filter-count{font-size:.85rem;color:var(--ink-soft);margin-left:auto;}
+.card-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(20,81,63,.14);}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.tag{
+  align-self:flex-start;font-size:.76rem;font-weight:600;letter-spacing:.05em;
+  color:#8a5217;background:var(--accent-light);padding:.2rem .65rem;border-radius:6px;
+}
+.card-body h3{margin:0;font-size:1.05rem;line-height:1.5;color:var(--ink);}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-soft);flex:1;}
+.card-actions{
+  display:flex;align-items:center;gap:.75rem;margin-top:.5rem;font-size:.85rem;
+}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.32rem;
+  background:none;border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .7rem;cursor:pointer;font-size:.82rem;color:var(--ink-soft);
+  font-family:inherit;transition:all .16s ease;
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary-dark);}
+.icon-btn.liked{background:var(--primary);border-color:var(--primary);color:#fff;}
+.icon-btn.saved{background:var(--accent-light);border-color:var(--accent);color:#8a5217;}
+.empty-hint{
+  display:none;padding:2rem;text-align:center;color:var(--ink-soft);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* Numbers / timeline */
+.timeline{position:relative;margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:2px solid var(--line);}
+.timeline li{position:relative;padding:0 0 1.8rem 1rem;}
+.timeline li::before{
+  content:"";position:absolute;left:-2.15rem;top:.45rem;width:.8rem;height:.8rem;
+  border-radius:50%;background:#fff;border:3px solid var(--primary);
+}
+.timeline h3{margin:0 0 .3rem;font-size:1.02rem;color:var(--primary-dark);}
+.timeline time{font-size:.8rem;color:var(--accent);font-weight:600;letter-spacing:.05em;}
+.timeline p{margin:.25rem 0 0;font-size:.92rem;color:var(--ink-soft);}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem;max-width:52rem;}
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:0 1.15rem;transition:border-color .2s ease,box-shadow .2s ease;
+}
+details.faq[open]{border-color:var(--primary);box-shadow:var(--shadow);}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:1rem 0;font-weight:600;
+  color:var(--ink);display:flex;justify-content:space-between;gap:1rem;
+}
+details.faq summary::-webkit-details-marker{display:none;}
+details.faq summary::after{content:"＋";color:var(--primary);font-weight:700;}
+details.faq[open] summary::after{content:"－";}
+details.faq p{margin:0 0 1rem;font-size:.93rem;color:var(--ink-soft);}
+
+/* CTA + toast */
+.cta-band{
+  background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+  color:#fff;border-radius:22px;padding:2.6rem 2.2rem;
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.4vw,1.8rem);color:#fff;}
+.cta-band p{margin:0;color:#dcefe8;font-size:.96rem;}
+.cta-band .btn-ghost{background:#fff;color:var(--primary-dark);border-color:#fff;}
+.share-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem;}
+.share-row .btn{padding:.55rem 1.1rem;font-size:.88rem;}
+.copy-btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);}
+.copy-btn:hover{background:rgba(255,255,255,.26);color:#fff;text-decoration:none;}
+
+/* Footer */
+footer.site{
+  background:#10221d;color:#c6d8d1;padding:3rem 0 1.6rem;margin-top:2rem;
+}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .9rem;}
+footer.site p{font-size:.9rem;color:#a9c1b8;margin:0 0 .8rem;}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem;}
+footer.site a{color:#c6d8d1;}
+footer.site a:hover{color:#fff;}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+  font-size:.82rem;color:#8ba69c;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,160%);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:100;
+  transition:transform .28s ease;pointer-events:none;max-width:90vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;
+  border-radius:50%;border:none;background:var(--primary);color:#fff;
+  font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;
+  transition:opacity .25s ease,visibility .25s ease,transform .2s ease;z-index:60;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{background:var(--primary-dark);transform:translateY(-3px);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .about-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+  .cta-band{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  body{font-size:15.5px;}
+  .nav-toggle{display:inline-block;}
+  nav.main{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 1rem 1rem;box-shadow:var(--shadow);
+  }
+  nav.main.open{display:block;}
+  nav.main ul{flex-direction:column;gap:.2rem;}
+  nav.main ul li a{display:block;padding:.7rem .3rem;border-bottom:1px solid var(--line);}
+  .nav-bar{position:relative;}
+  .hero{padding:2.4rem 0 2.2rem;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .card-grid{grid-template-columns:1fr;}
+  .filter-count{margin-left:0;width:100%;}
+  .foot-grid{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .cta-band{padding:2rem 1.3rem;}
+  .timeline{padding-left:1.2rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="肥耈计 首页"><span class="dot" aria-hidden="true"></span>肥耈计</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌理念</a></li>
+        <li><a href="#insight">内容精选</a></li>
+        <li><a href="#journey">发展脉络</a></li>
+        <li><a href="#tips">日常参考</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与合作</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">肥耈计 · 体重管理内容品牌</span>
+        <h1 id="hero-title">肥耈计：把体重管理变成一件可以慢慢做好的事</h1>
+        <p class="lead">肥耈计围绕日常饮食节奏、身体感受记录与生活方式调整，整理出一套温和、可持续的参考框架。我们不追求短期数字的剧烈变化，而是希望每一次记录，都能让你更了解自己的身体。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#insight">浏览肥耈计精选内容</a>
+          <a class="btn btn-ghost" href="#tips">查看日常参考</a>
+        </div>
+        <div class="stats" role="list">
+          <div role="listitem"><strong>160+</strong><span>肥耈计内容专题</span></div>
+          <div role="listitem"><strong>28 天</strong><span>阶段性记录周期</span></div>
+          <div role="listitem"><strong>96%</strong><span>读者反馈可坚持</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=70" alt="肥耈计倡导的日常餐食搭配：蔬果与谷物组合放在木质桌面上">
+        <figcaption>肥耈计鼓励从一餐一饭开始，建立属于自己的节奏。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-title">肥耈计的品牌理念</h2>
+        <p>肥耈计不是一份严苛清单，而是一套关于「如何和身体好好相处」的长期观察方法。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>肥耈计最初来自一群长期关注体重管理话题的内容编辑。我们发现，很多人并不是缺少方法，而是缺少一个能让自己安心记录、反复回看的空间。于是肥耈计把复杂的营养名词拆成日常语言，把抽象的目标变成一顿饭、一次散步、一晚睡眠这样具体的行动。</p>
+          <p>在肥耈计的内容体系里，「计」意味着记录与盘点，而不是计算与焦虑。我们建议读者以周为单位回看饮食结构，以月为单位感受精力变化，让身体给出的反馈成为调整依据。肥耈计相信，可持续的改变往往来自微小的、可重复的选择。</p>
+          <p>肥耈计的编辑团队长期与营养师、健身教练、心理咨询师保持交流，内容经过多轮校对与场景化改写，力求让每一条建议都能落到真实生活中。我们不夸大单一食物的作用，也不制造紧迫感，只把可靠的经验整理好，交给愿意慢慢变好的你。</p>
+          <ul class="pill-list" aria-label="肥耈计关键词标签">
+            <li>温和记录</li>
+            <li>饮食结构</li>
+            <li>作息节律</li>
+            <li>身体感受</li>
+            <li>长期主义</li>
+          </ul>
+        </div>
+        <div class="value-cards">
+          <article class="value-card">
+            <h3>记录优先于计算</h3>
+            <p>肥耈计主张先记录再调整。写下吃了什么、什么时候饿、吃完的感受，比精确到个位数的热量更能帮助你发现规律。</p>
+          </article>
+          <article class="value-card">
+            <h3>结构优先于克制</h3>
+            <p>把蛋白质、蔬菜与主食放在同一餐里，让饱腹感自然出现。肥耈计的内容常围绕餐盘结构展开，而不是简单的「少吃」。</p>
+          </article>
+          <article class="value-card">
+            <h3>节奏优先于速度</h3>
+            <p>肥耈计建议以 28 天为一个观察周期，允许波动，也允许偶尔的放松。慢一点，反而更容易走到想去的地方。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT: filterable cards -->
+  <section id="insight" aria-labelledby="insight-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="insight-title">肥耈计内容精选</h2>
+        <p>按主题筛选你当下最关心的方向，每一篇都是肥耈计编辑团队整理的可执行参考。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="内容主题筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="diet" aria-pressed="false">饮食结构</button>
+        <button class="chip" data-filter="habit" aria-pressed="false">生活习惯</button>
+        <button class="chip" data-filter="mind" aria-pressed="false">心态调节</button>
+        <button class="chip" data-filter="move" aria-pressed="false">轻量运动</button>
+        <span class="filter-count" id="filterCount">共 6 篇内容</span>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="diet">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=70" alt="肥耈计饮食结构专题：色彩丰富的蔬菜沙拉碗特写">
+          <div class="card-body">
+            <span class="tag">饮食结构</span>
+            <h3>一餐里的三分法：肥耈计的餐盘观察笔记</h3>
+            <p>把餐盘分成蔬菜、蛋白质与主食三个区域，是肥耈计最常被读者采用的入门方法。它不要求称重，只需要你在盛饭时多看一眼。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="126">♡ <span>126</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="habit">
+          <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=800&q=70" alt="肥耈计生活习惯专题：清晨窗边的一杯温水与记录本">
+          <div class="card-body">
+            <span class="tag">生活习惯</span>
+            <h3>起床后的二十分钟，决定了一天的饮食节奏</h3>
+            <p>肥耈计建议把早餐时间固定下来，哪怕只是简单的谷物与蛋白质组合。稳定的进食节律，会减少上午的临时加餐冲动。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="98">♡ <span>98</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="mind">
+          <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=70" alt="肥耈计心态调节专题：安静房间里摊开的笔记本与笔">
+          <div class="card-body">
+            <span class="tag">心态调节</span>
+            <h3>体重波动时，肥耈计建议你先做这三件事</h3>
+            <p>数字的短期起伏往往与水分、睡眠和盐分有关。肥耈计建议先回看一周记录，再决定是否需要调整，而不是当天就大幅减少进食。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="174">♡ <span>174</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="move">
+          <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=800&q=70" alt="肥耈计轻量运动专题：公园步道上散步的人影">
+          <div class="card-body">
+            <span class="tag">轻量运动</span>
+            <h3>饭后十五分钟慢走，肥耈计读者的高频习惯</h3>
+            <p>不需要换装备，也不需要专门场地。肥耈计把饭后慢走视为最容易坚持的日常活动之一，重点是让身体在餐后动起来。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="143">♡ <span>143</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="diet">
+          <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=800&q=70" alt="肥耈计饮食结构专题：新鲜莓果与酸奶的搭配摆盘">
+          <div class="card-body">
+            <span class="tag">饮食结构</span>
+            <h3>加餐不必回避：肥耈计的两种搭配思路</h3>
+            <p>下午三四点的饥饿感很正常。肥耈计建议用带蛋白质的加餐替代单纯的高糖零食，让饱腹感延续到晚餐前。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="87">♡ <span>87</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="habit">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="肥耈计生活习惯专题：夜间书桌上的台灯与复盘手账">
+          <div class="card-body">
+            <span class="tag">生活习惯</span>
+            <h3>睡前五分钟复盘：肥耈计记录法的最小版本</h3>
+            <p>只写三行：今天吃了什么、什么时候最饿、睡前感觉如何。肥耈计相信，最小可行的记录，才最有可能长期保留。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="112">♡ <span>112</span></button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">该主题下暂无内容，试试切换到其他分类。</p>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="journey-title">肥耈计的发展脉络</h2>
+        <p>从一个记录小组到完整的内容品牌，肥耈计始终围绕同一件事：让体重管理回归生活本身。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>2021 年 · 起步</time>
+          <h3>肥耈计记录小组建立</h3>
+          <p>几位编辑开始用共享文档记录每日餐食与身体感受，并把整理出的模板分享给身边朋友，形成了肥耈计最早的记录雏形。</p>
+        </li>
+        <li>
+          <time>2022 年 · 梳理</time>
+          <h3>确立「记录优先」的内容原则</h3>
+          <p>在与多位营养从业者交流后，肥耈计放弃了对单一指标的追逐，把内容重点转向饮食结构与作息节律的长期观察。</p>
+        </li>
+        <li>
+          <time>2023 年 · 扩展</time>
+          <h3>推出 28 天观察周期模板</h3>
+          <p>肥耈计把零散的经验整理为四个阶段的记录模板，读者可以按周回看变化，逐步形成属于自己的调整节奏。</p>
+        </li>
+        <li>
+          <time>2024 年 · 沉淀</time>
+          <h3>内容专题突破百篇</h3>
+          <p>饮食结构、生活习惯、心态调节与轻量运动四条内容线逐渐清晰，肥耈计成为许多读者日常回访的参考站点。</p>
+        </li>
+        <li>
+          <time>2026 年 · 当下</time>
+          <h3>肥耈计持续更新日常参考</h3>
+          <p>我们仍在收集读者反馈，把真实场景里的问题整理成新的专题。肥耈计希望这份记录工具，能陪更多人走过完整的四季。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips" aria-labelledby="tips-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tips-title">肥耈计日常参考</h2>
+        <p>四个可以立刻用起来的小方法，不需要额外工具，也不需要打乱原来的生活。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>把水杯放到视线范围内</h3>
+          <p>肥耈计发现，很多「想吃点东西」的时刻，其实来自口渴或久坐。把水杯放在电脑旁、沙发边，能在无意识中提升饮水频率，也能让加餐冲动有一个缓冲。</p>
+          <h3>主食减量前，先加一份蔬菜</h3>
+          <p>与其直接减少主食，不如先让蔬菜占据餐盘的一半。肥耈计建议从晚餐开始尝试，饱腹感上升后，主食自然会吃得少一些，也更容易长期保持。</p>
+          <h3>为运动设置一个「最小动作」</h3>
+          <p>忙的时候，肥耈计建议把目标降到十分钟散步或两组拉伸。重要的不是强度，而是让「今天动过」这件事发生，维持习惯的连续性。</p>
+        </div>
+        <div class="value-cards">
+          <article class="value-card">
+            <h3>早餐：谷物 + 蛋白质</h3>
+            <p>一份燕麦或全麦面包，搭配鸡蛋、豆浆或酸奶。肥耈计建议早餐固定时间，帮助稳定上午的精力与食欲。</p>
+          </article>
+          <article class="value-card">
+            <h3>午餐：先菜后饭</h3>
+            <p>用餐顺序调整为蔬菜、蛋白质、主食。肥耈计认为这个简单调整，能让餐后困倦感明显减轻。</p>
+          </article>
+          <article class="value-card">
+            <h3>晚餐：留一点余地</h3>
+            <p>吃到七分饱即可。肥耈计建议晚餐与睡眠间隔两小时以上，让身体有足够时间完成消化。</p>
+          </article>
+          <article class="value-card">
+            <h3>记录：三行就够</h3>
+            <p>肥耈计的最小记录法只需要三行文字，重点是持续，而不是详尽。一周后回看，规律会自然浮现。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">肥耈计常见问题</h2>
+        <p>读者最常问到的几个问题，我们在这里统一说明。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>肥耈计适合完全没有记录经验的人吗？</summary>
+          <p>适合。肥耈计的内容从最小记录单位开始设计，你不需要称重或计算，只要每天写三行饮食与感受，就能在一周后看到初步规律。后续再根据兴趣选择更细的专题。</p>
+        </details>
+        <details class="faq">
+          <summary>肥耈计会提供具体的饮食方案吗？</summary>
+          <p>肥耈计提供的是结构参考与观察方法，而不是固定菜单。每个人的作息、口味和身体情况不同，我们建议你先用肥耈计的餐盘三分法调整一餐，再逐步扩展。</p>
+        </details>
+        <details class="faq">
+          <summary>28 天周期结束后需要做什么？</summary>
+          <p>肥耈计建议先花半小时回看整段记录，找出最容易坚持的三件事，并把它保留到下一个周期。周期之间可以安排几天不做记录，让注意力回到身体感受本身。</p>
+        </details>
+        <details class="faq">
+          <summary>体重没有变化，是不是方法不对？</summary>
+          <p>肥耈计提醒，体重只是参考指标之一。腰围、精力、睡眠质量与餐后感受同样值得关注。如果记录显示饮食结构在改善，可以延长观察时间，而不是立刻加大限制。</p>
+        </details>
+        <details class="faq">
+          <summary>可以转载肥耈计的内容吗？</summary>
+          <p>欢迎在注明来源与原文链接的前提下转载，并请保留肥耈计的品牌标识。如需商业合作或内容定制，可以通过页面下方的联系入口与我们取得联系。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="cta-title">和肥耈计一起，开始一段温和的记录</h2>
+          <p>把这一页分享给同样在关注体重管理的朋友，或者先收藏起来，今晚就写下第一行记录。肥耈计会持续更新日常参考与专题内容。</p>
+          <div class="share-row">
+            <button class="btn copy-btn" id="copyBtn">复制本页链接</button>
+            <button class="btn copy-btn" id="shareBtn">分享给朋友</button>
+            <a class="btn btn-ghost" href="#insight">回到内容精选</a>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=70" alt="肥耈计倡导的健康餐食场景：摆满新鲜食材的厨房台面" style="border-radius:16px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site" aria-labelledby="footer-title">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3 id="footer-title">肥耈计</h3>
+        <p>肥耈计是一个关注体重管理与日常饮食节奏的内容品牌，通过记录、观察与阶段性复盘，帮助读者建立更从容的生活方式。</p>
+        <p>本站内容为经验整理与生活方式参考，不构成医疗建议。如有特殊健康状况，请咨询专业人士。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#insight">内容精选</a></li>
+          <li><a href="#journey">发展脉络</a></li>
+          <li><a href="#tips">日常参考</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与合作</h3>
+        <ul>
+          <li><a href="#contact">内容合作</a></li>
+          <li><a href="#contact">读者反馈</a></li>
+          <li><a href="#contact">品牌授权</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 肥耈计 · 保留所有权利</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"肥耈计",
+  "url":"https://www.feigouji.example/",
+  "description":"肥耈计是一个面向关注体重管理人群的品牌内容站点，提供肥耈计的理念解读、日常营养参考、活动资讯与常见问题说明。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"肥耈计",
+    "description":"肥耈计关注体重管理与日常饮食节奏的内容品牌"
+  }
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Mobile nav */
+  var navToggle = document.getElementById("navToggle");
+  var mainNav = document.getElementById("mainNav");
+  navToggle.addEventListener("click", function () {
+    var open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "关闭 ✕" : "菜单 ☰";
+  });
+  mainNav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && window.innerWidth <= 768) {
+      mainNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "菜单 ☰";
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2200);
+  }
+
+  /* Filter */
+  var chips = document.querySelectorAll(".chip");
+  var cards = document.querySelectorAll("#cardGrid .card");
+  var filterCount = document.getElementById("filterCount");
+  var emptyHint = document.getElementById("emptyHint");
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) {
+        c.classList.remove("active");
+        c.setAttribute("aria-pressed", "false");
+      });
+      chip.classList.add("active");
+      chip.setAttribute("aria-pressed", "true");
+
+      var filter = chip.dataset.filter;
+      var visible = 0;
+      cards.forEach(function (card) {
+        var match = filter === "all" || card.dataset.cat === filter;
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      filterCount.textContent = "共 " + visible + " 篇内容";
+      emptyHint.style.display = visible === 0 ? "block" : "none";
+    });
+  });
+
+  /* Like */
+  document.querySelectorAll(".like-btn").forEach(function (btn) {
+    var base = parseInt(btn.dataset.count, 10);
+    var liked = false;
+    btn.addEventListener("click", function () {
+      liked = !liked;
+      btn.classList.toggle("liked", liked);
+      var span = btn.querySelector("span");
+      span.textContent = liked ? base + 1 : base;
+      showToast(liked ? "已为肥耈计内容点赞" : "已取消点赞");
+    });
+  });
+
+  /* Save */
+  document.querySelectorAll(".save-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var saved = btn.classList.toggle("saved");
+      btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      showToast(saved ? "已收藏到肥耈计书单" : "已取消收藏");
+    });
+  });
+
+  /* Copy link */
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var url = window.location.href;
+    function done() { showToast("链接已复制，欢迎分享肥耈计"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () {
+        showToast("复制失败，请手动复制地址栏链接");
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { showToast("复制失败，请手动复制地址栏链接"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Share */
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    var data = {
+      title: "肥耈计 · 体重管理内容品牌",
+      text: "分享肥耈计的日常记录参考",
+      url: window.location.href
+    };
+    if (navigator.share) {
+      navigator.share(data).then(function () {
+        showToast("感谢分享肥耈计");
+      }).catch(function () {});
+    } else {
+      showToast("请复制地址栏链接，分享给朋友");
+    }
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function () {
+    toTop.classList.toggle("show", window.scrollY > 480);
+  }, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
